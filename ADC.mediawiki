@@ -1,0 +1,23 @@
+The use case for the freebird dictates at least 12 bits of effective resolution, at at least 300 Hz sample rate.
+
+Luckily, this is very close to the built-in capabilities of the both the Arduino Due and the Teensy 3.1.
+
+The Due has a single 12-bit ADC which can theoretically run up to 1MSps.  Using the vanilla Arduino analogRead() function, the upper limit is more like 300kSps, and even at that the processor is
+spending most of its time waiting for conversions to complete.  
+
+The Teensy has two ADCs, which can return 16 bit values but only 13 bits of useful info.  They are nearly as fast as the Due, and depending on the specific mode can sample somewhere in the range of 500-800 kSps.
+
+An easy way to get increased resolution, given the high sample rates possible, is to oversample.  
+My understanding is that if you oversample by a factor of <math>N</math>, 
+you get <math>\log_2(N)/2</math> extra bits of information.
+
+Some rough tests on the Due show about 3 bits of noise, so any one sample is only good to 9 bits.  But 
+if I sample at 100kHz, lowpass, and decimate at 1kHz, then I'm oversampling by a factor of 100.  That means
+over 3 bits of information, and we're back to a real 12 bit signal.
+
+A disadvantage of this approach is that the processor is busy more often and power saving options which
+involve throttling or sleeping the processor are less feasible.
+
+An advantage is that the speed-accuracy tradeoff can be made in real time.  Also, it keeps the parts 
+count down.
+
