@@ -1,23 +1,16 @@
-The use case for the freebird dictates at least 12 bits of effective resolution, at at least 300 Hz sample rate.
-
-Luckily, this is very close to the built-in capabilities of the both the Arduino Due and the Teensy 3.1.
-
-The Due has a single 12-bit ADC which can theoretically run up to 1MSps.  Using the vanilla Arduino analogRead() function, the upper limit is more like 300kSps, and even at that the processor is
-spending most of its time waiting for conversions to complete.  
-
-The Teensy has two ADCs, which can return 16 bit values but only 13 bits of useful info.  They are nearly as fast as the Due, and depending on the specific mode can sample somewhere in the range of 500-800 kSps.
-
-An easy way to get increased resolution, given the high sample rates possible, is to oversample.  
-My understanding is that if you oversample by a factor of <math>N</math>, 
+The use case for the freebird dictates at least 12 bits of effective resolution, at at least 300 Hz sample rate.  Luckily, this is very close to the built-in capabilities of the both the Arduino Due and the Teensy 3.1.   Additionally we can leverage high sample rates and mediocre resolution to get higher resolution at a lower rate by oversampling.  My understanding is that if you oversample by a factor of <math>N</math>, 
 you get <math>\log_2(N)/2</math> extra bits of information.
 
-Some rough tests on the Due show about 3 bits of noise, so any one sample is only good to 9 bits.  But 
+The Due has a single 12-bit ADC which can theoretically run up to 1MSps.  Using the vanilla Arduino analogRead() function, the upper limit is more like 300kSps, and even at that the processor is
+spending most of its time waiting for conversions to complete.  Some rough tests on the Due show about 3 bits of noise, so any one sample is only good to 9 bits.  But 
 if I sample at 100kHz, lowpass, and decimate at 1kHz, then I'm oversampling by a factor of 100.  That means
 over 3 bits of information, and we're back to a real 12 bit signal.
 
-A disadvantage of this approach is that the processor is busy more often and power saving options which
-involve throttling or sleeping the processor are less feasible.
+The Teensy has two ADCs, which can return 16 bit values but nominally only 13 bits of useful info.  They are nearly as fast as the Due, and depending on the specific mode can sample somewhere in the range of 500-800 kSps.  The actual resolution that they support is a little hard to pin down, as there are a bunch of modes and the specific tradeoffs are not clear to me.  One nice feature on the Teensy, though, is hardware oversampling.  In fact it's easily accessible in Teensyduino, by analogReadAveraging(num).  The maximum factor is 32.  A very rough test here showed that, sampling what should be a reasonably constant signal but probably isn't (the 3.3V bus), the standard deviation over 254 samples went from 12 counts to 4 counts.  This is with the readResolution at 16 bits.  It may not be the most kosher way of looking at the numbers, but to my mind, this roughly means that it went from 12.4 bits to 14 bits.  So we'd have expected a 2.5 bit improvement, but only got 1.6 bits.  I'm guessing the culprit is that I'm measuring the 3.3V volt bus and it's got some real noise on it.  
 
-An advantage is that the speed-accuracy tradeoff can be made in real time.  Also, it keeps the parts 
-count down.
+A disadvantage of this approach is that the processor is busy more often and power saving options which
+involve throttling or sleeping the processor are less feasible, but in the case of the Teensy, some low-power modes are compatible with hardware oversampling.
+
+A nice feature of oversampling as opposed to getting a snazzy 18-bit ADC is that the speed-accuracy tradeoff can be made in real time, and why not use the ADCs that are already on the die?
+
 
