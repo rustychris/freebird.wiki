@@ -14,7 +14,7 @@ second or so, and a recurring pattern of noise, maybe every 1.1s and lasting for
 noise sources make the onboard ADC questionable for the freebird, especially given the need to
 preserve spectra in the signal.
 
-## The ADS1115
+###The ADS1115
 
 Most high performance ADC chips are surface mount, but luckily one of these, ADS1115, is available
 on a breakout board from Adafruit.  It's a 16-bit, 860SPS, I2C ADC.  A quick test of the ADS1115
@@ -23,8 +23,12 @@ that it has an internal precision reference.
 
 The downside of the external ADC is the communication, which begins to be significant on I2C.  So
 far, leveraging a teensy-3 specific I2C library, and adding the ability to chain asynchronous
-calls, the I2C latency can be hidden from the calling code.  It remains to be seen whether these
-interrupt routines cause any trouble for SPI transfers or other work going on at the same time.
+calls, the I2C latency can be hidden from the calling code.  Initial tests reading from the
+ADC simultaneously with the logging to the SD card show no issues at all.  It ran for 30 minutes
+logging at 500Hz, didn't appear to drop any samples.  The spectrum (of course it's a DC signal...)
+shows the DC peak at 120dB and everything else around -1.5dB/Hz.  There are minor blips in the noise 
+floor at 100Hz and 200Hz, but very small (-1.1dB and -0.5dB).  In non-spectral terms, the range of
+codes was 5 over the 30 minute period, so even taking the peak-peak variation it's plenty good.
 
 A slightly minor issue is that we also need the I2C bus for communicating with the [[RTC]].
 
