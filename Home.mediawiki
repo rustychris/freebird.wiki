@@ -19,5 +19,8 @@ The goal of this project is to build a ...
 : [[power]] power requirements, battery pack, power management, etc.
 : [[pcb]] KiCad designs (schematic, pcb layout)
 
+;[[Software]]
+ 
+
 ;Mechanical
 : [[housing]] 
