@@ -1,9 +1,18 @@
 Welcome to the freebird wiki!
 
+The goal of this project is to build a ...
+* self-contained, (on-board power, logic, storage)
+* high-speed, (for me that means 500 samples per second)
+* analog voltage, (a 0-5V signal is the primary sensor input)
+... data logger.  
+
+[[Application and Design Specifications]]
+
 ;Electrical
 : [[ADC]] analog to digital conversion
 : [[RTC]] real time clock
 : [[power]] power requirements, management, etc.
+: [[batteries]] simple 6-cell battery back
 
 ;Mechanical
 : [[housing]] 
