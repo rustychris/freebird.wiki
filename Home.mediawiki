@@ -10,7 +10,7 @@ The goal of this project is to build a ...
 
 [[Open questions]]
 
-[[Status]]
+[[Status/Updates]]
 
 ;Electrical
 : [[MCU]] microprocessor
