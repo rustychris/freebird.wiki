@@ -7,7 +7,7 @@ is solid.  Remaining issues are
 * The original plan was to have the same hole layout as the Arduino Due.  While the hole pattern for the Due isn't quite symmetric, it's close enough that it's difficult to have the battery pack holes not too close to the Due mounting holes.  Ideally, move the existing four holes to clearly avoid the Due mounting holes, and add another pair of mounting holes near the middle since there will be some force inserting/removing batteries.
 * choose a style of jack or header connector for the power cable joining the battery pack and the logger.
 
-**logger:** the transition to using the ADS1115 external ADC is ready for testing alongside SPI.  The
+**logger:** the ADS1115 external ADC appears to work fine alongside SPI.  The
 3rd party I2C library for the Teensy works well, but out of the box it can only background a single
 operation at a time.  Reading from the ADC requires several steps,
 
@@ -18,6 +18,7 @@ operation at a time.  Reading from the ADC requires several steps,
 
 With a few modifications, the I2C library can now call a user function when an operation completes, so steps 1-3 are chained together.
 
-The next step is to trigger this process from a timer interrupt at 500Hz, and then start logging
-to the SD card over SPI at the same time.  That will be the test of whether the interrupt-driven
-I2C code interferes with SPI transfers.
+Running the ADC conversions off of a 500Hz timer interrupt, and logging to SD in the main "thread"
+appears to work without issue.  So far only a DC 2.5V signal (from a discrete shunt reference) 
+has been used, but over 
+
