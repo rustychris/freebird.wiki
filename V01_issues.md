@@ -6,6 +6,12 @@ Notes while building the v0.1 boards:
 * Most resistors are missing their values on the silkscreen (except the 1M for the piezo)
 * The holes for the squid connector are too snug
 * seems like the solder pads are a bit small.
-* should support the SD card somehow
+* should physically support the SD card somehow - probably just switch to putting the SD socket
+  directly on the PCB
+* the ESD protection circuit should probably have the resistors after the diode stack, so it would
+  go squid-diodes-resistors-ADC
+* the diodes (Vishay EGP50D) are physically too big for the PCB layout.  Need to look into the details
+  to see if a smaller diode would still get the job done.
+
 
 
