@@ -14,6 +14,7 @@ Notes while building the v0.1 boards:
   to see if a smaller diode would still get the job done.
 * put something in the front silkscreen to indicate orientation of the RTC (or switch to just mounting
   the DS3231 directly)
-
+* the filtering 0.01uF capacitor footprint is awkward for a ceramic.  Decide on a specific part and
+  edit the footprint to match.
 
 
