@@ -46,3 +46,11 @@ is not going to be useful.
 
 Still, the Teensy seems like the best option, assuming that an external ADC can
 be utilized.  Details on that in the [[ADC]] section. 
+
+A software-readable serial number is created by connecting digital pins
+on the underside of the Teensy to GND or 3V.  This might need some
+extra research, though it seems fairly safe to short them to ground,
+since the Teensy should power up with those pins as digital inputs.
+The bits are digital pins 24-28, with pin 24 being the LSB of the serial.
+The first board is serial 0.
+
