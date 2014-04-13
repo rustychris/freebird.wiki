@@ -16,5 +16,7 @@ Notes while building the v0.1 boards:
   the DS3231 directly)
 * the filtering 0.01uF capacitor footprint is awkward for a ceramic.  Decide on a specific part and
   edit the footprint to match.
+* SCL and SDA are switched in the schematic and PCB where they connect to the ADC board.  The part is  
+  labeled correctly, the nets are labeled correctly, but just connected to the wrong pins on the part.
 
 
