@@ -12,6 +12,8 @@ Notes while building the v0.1 boards:
   go squid-diodes-resistors-ADC
 * the diodes (Vishay EGP50D) are physically too big for the PCB layout.  Need to look into the details
   to see if a smaller diode would still get the job done.
+* put something in the front silkscreen to indicate orientation of the RTC (or switch to just mounting
+  the DS3231 directly)
 
 
 
