@@ -18,5 +18,8 @@ Notes while building the v0.1 boards:
   edit the footprint to match.
 * SCL and SDA are switched in the schematic and PCB where they connect to the ADC board.  The part is  
   labeled correctly, the nets are labeled correctly, but just connected to the wrong pins on the part.
+* 3.3V power is too weak.  Formatting the SD tends to dip the supply too much.  The solution is to cut the
+  3.3V trace from the teensy, short the charging resistor R1 (100ohms), and on the expansion strips solder
+  in a linear regulator and 5V-side 1uF capacitor.  
 
 
