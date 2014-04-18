@@ -21,5 +21,7 @@ Notes while building the v0.1 boards:
 * 3.3V power is too weak.  Formatting the SD tends to dip the supply too much.  The solution is to cut the
   3.3V trace from the teensy, short the charging resistor R1 (100ohms), and on the expansion strips solder
   in a linear regulator and 5V-side 1uF capacitor.  
+* Things are still a bit flaky when running of the wall wart.  Better to avoid low quality switching
+  supplies.  This also means there's no particular value in having the barrel connector.
 
 
