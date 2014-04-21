@@ -9,7 +9,7 @@ Notes while building the v0.1 boards:
 * should physically support the SD card somehow - probably just switch to putting the SD socket
   directly on the PCB
 * the ESD protection circuit should probably have the resistors after the diode stack, so it would
-  go squid-diodes-resistors-ADC
+  go squid-diodes-resistors-ADC **fixed in schematic**
 * the diodes (Vishay EGP50D) are physically too big for the PCB layout.  Need to look into the details
   to see if a smaller diode would still get the job done.
 * put something in the front silkscreen to indicate orientation of the RTC (or switch to just mounting
@@ -17,7 +17,7 @@ Notes while building the v0.1 boards:
 * the filtering 0.01uF capacitor footprint is awkward for a ceramic.  Decide on a specific part and
   edit the footprint to match.
 * SCL and SDA are switched in the schematic and PCB where they connect to the ADC board.  The part is  
-  labeled correctly, the nets are labeled correctly, but just connected to the wrong pins on the part.
+  labeled correctly, the nets are labeled correctly, but just connected to the wrong pins on the part. **fixed in schematic**
 * 3.3V power is too weak.  Formatting the SD tends to dip the supply too much.  The solution is to cut the
   3.3V trace from the teensy, short the charging resistor R1 (100ohms), and on the expansion strips solder
   in a linear regulator and 5V-side 1uF capacitor.  
