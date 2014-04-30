@@ -18,6 +18,7 @@ The goal of this project is to build a ...
 : [[RTC]] real time clock
 : [[power]] power requirements, battery pack, power management, etc.
 : [[pcb]] KiCad designs (schematic, pcb layout)
+; [[comms]] Communication over serial, usb, bluetooth
 
 ;[[Software]]
  
