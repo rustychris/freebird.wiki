@@ -25,8 +25,11 @@ the connected state (solid red light), and is not receptive to reconnection atte
 For realistic usage, the Teensy needs to be able to power down the bluetooth.  The current
 draw of the BT2S is too large to run off of a digital output. 
 
-;options:
-: P-channel MOSFET - with MOSFETS it might need an extra transistor or resistor on the gate to avoid high current due to gate capacitance.  Also, the average MOSFET needs more than 3.3V gate-source to fully turn on.
-: bipolar transistor - typically has a 0.3V voltage drop when fully on (2n3904 at 50mA), and 3.1V power for the bluetooth is iffy.  Could grab power from the 5V line though.
+Options:
+
+* P-channel MOSFET - with MOSFETS it might need an extra transistor or resistor on the gate to avoid high current due to gate capacitance.  Also, the average MOSFET needs more than 3.3V gate-source to fully turn on.
+* SW suggested a IRLML5103, a P-channel MOSFET.  Rds(on)=1ohm at Vgs=-4.5V, Id=-300mA.  Looks like the drain-source voltage when on would be about 0.1V.  So it boils down to whether the BT2S can run on 3.2V.
+* bipolar transistor - typically has a 0.3V voltage drop when fully on (2n3904 at 50mA), and 3.1V power for the bluetooth is iffy.  Could grab power from the 5V line though.
+
 
 
