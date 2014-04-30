@@ -5,4 +5,5 @@
 * the DS3231 is not performing well.  Seems to have lost 3 seconds in 24 hours.  A short test over 20 minutes or so shows that it's lost 0.8ms, which is around 1ppm.  A longer test, about 24 hours, shows the DS3231 losing  1.25 seconds.
 * pretty sure A-/A+ are swapped on the silkscreen.  Since the ADC can't handle negative voltages, this is
   more than an annoyance, though when I hooked it up backwards nothing released the magic smoke.
-
+* for the BT2S, need a PFET or similar, like FDC6312P, to allow switching it off.
+* is it possible to use the same PFET for switching the +18V power to the squid?
