@@ -1,0 +1,2 @@
+When plugged into USB and powered on, the Teensy appears as a usbmodem or serial port.  Apparently it
+doesn't matter what speed is specified when connecting to this serial port, though for consistency 115200 is a good choice.  Traffic is actually sent at USB speed (2Mbit/s?).
