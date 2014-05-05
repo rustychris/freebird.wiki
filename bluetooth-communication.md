@@ -45,6 +45,20 @@ be ground everywhere).  With the MOSFET, when switching a higher voltage we'd ha
 component, maybe a BJT, so that the digital output at 3.3V could be isolated from the gate at 18V when the
 device is off.
 
+### Triggering Bluetooth Communication
+
+For both power and disconnect/reconnect robustness, it's necessary to be able to power off then
+bluetooth radio.  This is currently done by setting the output of digital pin 22 (aka A8), which
+is defined as BT2S_CONTROL_PIN in the firmware source code.
+
+The two simple bluetooth modes are `COMM_ON`, and `COMM_OFF`.  A third option ties the bluetooth
+state to the magnetometer.  If an magnetic field is sensed with any component exceeding
+`bluetooth_mag_threshold`, the radio will be turned on.  If it's idle (no 
+received data) for more than `bluetooth_idle_s`, the radio is powered down.
+Since the magnetometer often has a bias, `bluetooth_mag_threshold` should be larger than the
+offset plus the magnitude of the local field.  800 counts seems sufficient, and is easily
+achievable by a small fridge magnet.
+
 
 
 
