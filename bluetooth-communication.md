@@ -27,9 +27,25 @@ draw of the BT2S is too large to run off of a digital output.
 
 Options:
 
-* P-channel MOSFET - with MOSFETS it might need an extra transistor or resistor on the gate to avoid high current due to gate capacitance.  Also, the average MOSFET needs more than 3.3V gate-source to fully turn on.
-* SW suggested a IRLML5103, a P-channel MOSFET.  Rds(on)=1ohm at Vgs=-4.5V, Id=-300mA.  Looks like the drain-source voltage when on would be about 0.1V.  So it boils down to whether the BT2S can run on 3.2V.
-* bipolar transistor - typically has a 0.3V voltage drop when fully on (2n3904 at 50mA), and 3.1V power for the bluetooth is iffy.  Could grab power from the 5V line though.
+* P-channel MOSFET - with MOSFETS the gate capacitance is significant so the digital pin needs 
+  resistor to limit the current.  Generic MOSFETs tend to be targeted at power applications
+  and expect more than 3.3V on the gate, but there are plenty of logic-level MOSFETs which
+  turn on with 3.3V.   
+* Optomos - this is basically a MOSFET triggered by an LED rather than a voltage applied to the gate.  
+  When on there is an added current drain associated with keeping the LED on, nominally 0.6mA for
+  the CPC1002N part.
+
+In both cases, there is some effective resistance in the on state.  For example, an IRF7342 has an
+on resistance around 0.15&Omega;, and the CPC1002N optomos has an on resistance around 0.4&Omega;.
+To avoid voltage drops on transient current spikes, a decoupling capacitor is necessary.  To simplify
+assembly, it would be nice for the bluetooth power control circuit to also be sufficient for controlling
+power to the Squid.  The optomos fits the bill here, since a 3.3V signal can switch an 18V load, and since
+the two sides are isolated it doesn't matter if it's a high side or low side switch (which means ground can
+be ground everywhere).  With the MOSFET, when switching a higher voltage we'd have to introduce another
+component, maybe a BJT, so that the digital output at 3.3V could be isolated from the gate at 18V when the
+device is off.
+
+
 
 
 
