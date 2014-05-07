@@ -115,6 +115,38 @@ It's a polyester
 film capacitor, so no worries about which way it goes, it's not polarized.
 Either way, go ahead and get the capacitor and the ADS1115 soldered on.
 
+(this is when I installed the SD slot, but I think it will be much easier 
+if you do it at the beginning.)
+
+Install the CR1632 coin cell battery.  Because it's a weird battery holder
+and is not that strongly attached, be careful not to pull on, just wedge
+the contacts open with the battery itself as you slide it in.
+
+### Testing
+
+Everything but expansion peripherals are on the board, it's ready to
+test.
+
+First, plug the power in and just turn it on.  It should blink the 
+LED at 1Hz just like before.
+
+Now fire up Arduino.  You'll need to connect USB, power on the freebird,
+and tell Arduino which serial port to use (on OSX this is something like
+/dev/tty.usbmodemXXXXX, where XXXXX varies from one Teensy to the next).
+
+Load the Shell01Teensy sketch, and try to compile/flash
+it.  You'll need to insert an SD card for this to work.  It should at least give
+a short two-toned beep to signal that the sketch is running.
+
+Currently the code does not autodetect which peripherals are there.  So it
+will probably try to talk to the IMU, which you may not have.  This will
+eventually be autodetected, but for now, you'll have to comment out
+the following in freebird_config.h:
+
+* BT2S - unless you connect a bluetooth serial adapter.
+* MPU9150_ENABLE and MPU9150_MAG_ENABLE - unless you connect an MPU9150 IMU.
+
+
 
 
 
