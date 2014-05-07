@@ -7,3 +7,5 @@
   more than an annoyance, though when I hooked it up backwards nothing released the magic smoke.
 * for the BT2S, need a PFET or similar, like FDC6312P, to allow switching it off.
 * is it possible to use the same PFET for switching the +18V power to the squid?
+* the backup battery holder is terrible.  Just us a surface mount clip like the rest of the world.
+* the resistor footprint are a little tight for the basic 1/4 watt resistors you get at Radio Shack.
