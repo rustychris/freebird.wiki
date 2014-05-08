@@ -166,10 +166,19 @@ to the freebird board. Solder in the jumpers.  If the board isn't quite
 perpendicular, you can adjust it by alternately remelting the solder
 around the jumpers.  Finally, try to push the jumpers down and against
 the breakout board.  This will get them a little bit away from the compass
-and also out of the way for other expansion pads.
+and also out of the way for other expansion pads.  
 
+The imu_status command will stream the readings from the IMU.  Fire it up
+and rotate the board while watching the readings to make sure the IMU is
+working.
 
-
+A Bluetooth to serial adapter can be installed on the second row of expansion
+pads.  The one I've used is an HC-06, available for about $15.  It has
+3V signals, but can take 5V power. Since I want to be able to switch it
+off using an optomos which may have a bit of resistance of its own, I
+chose to power it off the 5V rail.  Solder header pins into 5V, ground,
+RX, TX and A8.  Leave as much of the header pin sticking up as possible -
+this will give the connectors the most area to hang onto.  
 
 
 
