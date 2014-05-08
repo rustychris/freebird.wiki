@@ -143,6 +143,30 @@ the following in freebird_config.h:
 * MPU9150_ENABLE and MPU9150_MAG_ENABLE - unless you connect an MPU9150 IMU.
 
 
+### Peripherals
+
+The SparkFun MPU9150 IMU can be mounted vertically along the expansion 
+pads.  The default I2C address conflicts with the realtime clock, though, so 
+you need to switch the solder bridge.  It's marked AD0.  Use some solder
+wick to take off the existing jump (with the AD0 text oriented right-side
+up, the original solder bridge is between the center pad and the right-hand
+pad).  Then blob some solder on between the left and center pads.
+Next, take a 2-pin header, and bend the long sides 90&deg;.  Solder that
+into the breakout board, with the bend as flush as possible against the
+board, into the SDA/SCL pair of pads.  You want the pins coming out the
+"top" of the board, and with the 90&deg; bend, the pins should lead away
+from the board.  Place the breakout onto the freebird and make a pair
+of wire jumpers just long enough to connect Gnd to Gnd and Vcc to 3V.
+Solder the jumpers to the breakout, and arrange the leads ready to solder
+them into the expansion pads.  The jumper from ground will line up with
+the CIN pad, and the jumper from Vcc will line up with AD0 pad.
+Remove the black spacer on the header pins,
+and solder into the freebird, making the edge of the breakout flush
+to the freebird board. Solder in the jumpers.  If the board isn't quite
+perpendicular, you can adjust it by alternately remelting the solder
+around the jumpers.  Finally, try to push the jumpers down and against
+the breakout board.  This will get them a little bit away from the compass
+and also out of the way for other expansion pads.
 
 
 
