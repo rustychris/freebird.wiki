@@ -10,3 +10,4 @@
 * the backup battery holder is terrible.  Just us a surface mount clip like the rest of the world.
 * the resistor footprint are a little tight for the basic 1/4 watt resistors you get at Radio Shack.
 * replace logo
+* the 5V expansion pad, but just one of them, is too small for a header pin.
