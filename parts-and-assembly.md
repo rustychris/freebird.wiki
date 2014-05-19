@@ -8,7 +8,9 @@
 
 ### Prep the Teensy 3.1
 
-Required: cut the trace between the USB and external power.  Flip the Teensy over.
+![teensy-usb_power_trace]
+
+Cut the trace between the USB and external power.  Flip the Teensy over.
 Next to the Vin through-hole, there are three rectangular pads, connected by
 two very small traces.  The pads to separate are the one closest to Vin and the 
 middle one (i.e. the two smaller pads).  Just for sanity checks, measure the resistance
