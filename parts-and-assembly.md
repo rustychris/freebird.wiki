@@ -7,8 +7,7 @@
  * and a way to ground yourself to dissipate any static electricity.  So far I've had good enough luck just   touching a pipe or the ground terminal on my bench power supply.
 
 ### Prep the Teensy 3.1
-
-![teensy-usb_power_trace]
+![usb power trace](teensy-usb_power_trace)
 
 Cut the trace between the USB and external power.  Flip the Teensy over.
 Next to the Vin through-hole, there are three rectangular pads, connected by
