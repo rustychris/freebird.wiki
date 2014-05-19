@@ -7,8 +7,8 @@
  * and a way to ground yourself to dissipate any static electricity.  So far I've had good enough luck just   touching a pipe or the ground terminal on my bench power supply.
 
 ### Prep the Teensy 3.1
-![usb power trace](http://rustychris.github.io/images/build/teensy-usb_power_trace.jpg)
-![cut power trace](http://rustychris.github.io/images/build/teensy-usb_power_trace_cut.jpg)
+![usb power trace](http://rustychris.github.io/freebird/images/build/teensy-usb_power_trace.jpg)
+![cut power trace](http://rustychris.github.io/freebird/images/build/teensy-usb_power_trace_cut.jpg)
 
 Cut the trace between the USB and external power.  Flip the Teensy over.
 Next to the Vin through-hole, there are three rectangular pads, connected by
@@ -18,8 +18,8 @@ between these pads before doing anything.  Using a sharp knife, cut through the 
 pad closest to Vin and the middle pad.  Check the resistance and make sure that it has gone
 from 0.1&Omega; to something more like 10M&Omega; (I measure 16M&Omega;)
 
-![Ready to solder the side header pins](http://rustychris.github.io/images/build/teensy-pins-ready_to_solder.jpg)
-![Teensy pins soldered](http://rustychris.github.io/images/build/teensy-pins-soldered.jpg)
+![Ready to solder the side header pins](http://rustychris.github.io/freebird/images/build/teensy-pins-ready_to_solder.jpg)
+![Teensy pins soldered](http://rustychris.github.io/freebird/images/build/teensy-pins-soldered.jpg)
 
 Add the header pins all the way around.  It's nice to leave the extra length of the
 header pins sticking out the top, so that later on you have access to those pins.  In
@@ -31,7 +31,7 @@ surface mount and power components, and make sure that power is working first.
 
 ### SD Card
 
-![SD card slot](http://rustychris.github.io/images/build/sdholder-bridged_pads.jpg)
+![SD card slot](http://rustychris.github.io/freebird/images/build/sdholder-bridged_pads.jpg)
 
 Add the SD card slot - both to get warmed up with the solder wick and surface
 mount soldering, and because it will get a bit cramped once the power components
@@ -44,9 +44,9 @@ it again it comes out.
 
 ### Install power components
 
-![Barrel jack and DC2DC](http://rustychris.github.io/images/build/barreljack_and_dc2dc.jpg)
-![Barrel jack pins](http://rustychris.github.io/images/build/barreljack_back.jpg)
-![Capacitor markings](http://rustychris.github.io/images/build/poly_capacitor_markings.jpg)
+![Barrel jack and DC2DC](http://rustychris.github.io/freebird/images/build/barreljack_and_dc2dc.jpg)
+![Barrel jack pins](http://rustychris.github.io/freebird/images/build/barreljack_back.jpg)
+![Capacitor markings](http://rustychris.github.io/freebird/images/build/poly_capacitor_markings.jpg)
 
 First, the DC barrel jack.  Then solder in the DC-DC converter.  
 Add the decoupling capacitors C3, C1.  Make sure they are oriented correctly.  C3
@@ -62,7 +62,7 @@ supply, and it doesn't always play nice when it's drawing power from another swi
 supply.  Measure voltage
 on the expansion pads, between Gnd and 5V, and between Gnd and the Squid V+ pad.
 
-![Power components](http://rustychris.github.io/images/build/power-components.jpg)
+![Power components](http://rustychris.github.io/freebird/images/build/power-components.jpg)
 
 Add the MCP1700 - this looks like a little black transistor, and is in fact a 
 low-dropout 3.3V regulator.  The Teensy has an onboard 3.3V regulator, but it
@@ -70,7 +70,7 @@ has a limited current output which can be exceeded by the SD card and even
 the [[IMU]].   Break out the multimeter and check that the 3.3V signal on 
 the expansion pads is now "hot" when power is applied to the board.
 
-![RTC battery and resistors](http://rustychris.github.io/images/build/power_and_passives.jpg)
+![RTC battery and resistors](http://rustychris.github.io/freebird/images/build/power_and_passives.jpg)
 
 Now add the RTC backup battery holder.  I somehow missed the bizarre layout of
 this battery holder.  Next revision I will definitely just use a surface mount 
@@ -83,7 +83,7 @@ Resistors:
  3 of 10k\Omega;: brown-black-orange-X
  2 of 100&Omega;: brown-black-brown-X
 
-![ESD diodes](http://rustychris.github.io/images/build/esd_diodes.jpg)
+![ESD diodes](http://rustychris.github.io/freebird/images/build/esd_diodes.jpg)
 
 Diodes: these are really just backup static discharge protection.  They are
 probably under-spec'd, and if there were a static discharge I don't have that
@@ -94,8 +94,8 @@ symbol with a bar.  On the white silkscreen of the pcb one end of each diode
 marker is slightly thicker - this should coincide with the band on the diode,
 except the diode is on the opposite side.
 
-![Soldered teensy](http://rustychris.github.io/images/build/teensy-soldered_in.jpg)
-![Teensy with power](http://rustychris.github.io/images/build/teensy-powers-on.jpg)
+![Soldered teensy](http://rustychris.github.io/freebird/images/build/teensy-soldered_in.jpg)
+![Teensy with power](http://rustychris.github.io/freebird/images/build/teensy-powers-on.jpg)
 
 Add the Teensy: it's easiest to pin two opposite corners, making sure the
 black spacers on the header pin strips are flush against the PCB, then
@@ -103,7 +103,7 @@ come back for the rest of the pins. Once it's all soldered in, plug in the
 power, and pray that it starts blinking.  Teensy's come shipped with a program
 that will blink the LED, at something like 1Hz.
 
-![Piezo speaker](http://rustychris.github.io/images/build/adc_and_piezo.jpg)
+![Piezo speaker](http://rustychris.github.io/freebird/images/build/adc_and_piezo.jpg)
 
 Add the piezo speaker.  It doesn't matter which direction it goes - there is
 no polarity for this (note - this is not true for piezo buzzers which incorporate
@@ -120,13 +120,13 @@ It basically boils down to
 3. Come back with a well-heated piece of solder wick to suck away any solder
    not under a pin.
 
-![RTC with solder bridges](http://rustychris.github.io/images/build/rtc_solder_bridge2.jpg)
+![RTC with solder bridges](http://rustychris.github.io/freebird/images/build/rtc_solder_bridge2.jpg)
 
 Sounds good in theory, right?  For me this was a pain, and probably due to 
 the extra cheap soldering iron (I just ordered a better one).  It's not
 pretty, but visually I don't see any issues with it.
 
-![ADS1115 breakout with pins](http://rustychris.github.io/images/build/ads1115-pins.jpg)
+![ADS1115 breakout with pins](http://rustychris.github.io/freebird/images/build/ads1115-pins.jpg)
 
 Add the header pins to the ADS1115 breakout.   Depending on the exact shape
 of the 0.01&mu;F capacitor, you may be able to solder that in now and have it
@@ -136,7 +136,7 @@ It's a polyester
 film capacitor, so no worries about which way it goes, it's not polarized.
 Either way, go ahead and get the capacitor and the ADS1115 soldered on.
 
-![ADS1115 and capacitor](http://rustychris.github.io/images/build/adc-and-afe-capacitor.jpg)
+![ADS1115 and capacitor](http://rustychris.github.io/freebird/images/build/adc-and-afe-capacitor.jpg)
 
 (this is when I installed the SD slot, but I think it will be much easier 
 if you do it at the beginning.)
@@ -175,8 +175,8 @@ the following in freebird_config.h:
 
 ### Peripherals
 
-![IMU with pins and jumpers](http://rustychris.github.io/images/build/imu-pins-and-jumpers.jpg)
-![IMU installed](http://rustychris.github.io/images/build/imu-soldered_to_pcb.jpg)
+![IMU with pins and jumpers](http://rustychris.github.io/freebird/images/build/imu-pins-and-jumpers.jpg)
+![IMU installed](http://rustychris.github.io/freebird/images/build/imu-soldered_to_pcb.jpg)
 
 The SparkFun MPU9150 IMU can be mounted vertically along the expansion 
 pads.  The default I2C address conflicts with the realtime clock, though, so 
@@ -205,7 +205,7 @@ The imu_status command will stream the readings from the IMU.  Fire it up
 and rotate the board while watching the readings to make sure the IMU is
 working.
 
-![BT2S header pins](http://rustychris.github.io/images/build/bt2s-headers-soldered.jpg)
+![BT2S header pins](http://rustychris.github.io/freebird/images/build/bt2s-headers-soldered.jpg)
 
 A Bluetooth to serial adapter can be installed on the second row of expansion
 pads.  The one I've used is an HC-06, available for about $15.  It has
@@ -221,5 +221,4 @@ for the initial deployment this approach worked out.  Once soldered together
 and tested, I glopped a fair bit of hot glue onto this for eletrical insulation 
 and physical protection.
 
-![BT2S and switch](http://rustychris.github.io/images/build/bt2s-switch-side.jpg)
-
+![BT2S and switch](http://rustychris.github.io/freebird/images/build/bt2s-switch-side.jpg)
