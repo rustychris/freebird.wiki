@@ -1,3 +1,14 @@
+### July 10, 2014
+
+Firmware is now in the repository, along with libraries.  Note that the project still uses the Arduino
+build system, which means that the libraries must be copied/linked into your Arduino libraries directory.
+
+### May 14, 2014
+
+The prototype was taken to the Connecticut River, and worked without a problem for 5
+days of field work.  So far, all the data coming back looks good.  The RTC has proven
+itself accurate to 0.1 s/day.
+
 ### March 18, 2014
 
 **battery pack:** PCBs from SeeedStudio seem fine, and the one that has been soldered up with 6 CR123 holders
