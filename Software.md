@@ -37,8 +37,8 @@ runs of up to 14 hours.
 ##User "Reference"
 
 There are three ways to interact with the freebird:
- 1. direct [serial communication] using a terminal application
- 2. serial communication using the freebird [graphical interface]
+ 1. direct [[serial communication|SerialCommunication]] using a terminal application
+ 2. serial communication using the freebird [[graphical interface|GraphicalInterface]]
  3. Write setup to SD card, sample, pull data off SD card
 
 The most direct way to interact with the logger is over serial, whether using the USB cable which appears as a serial port, or the bluetooth link.  Commands are all one line, and so far either single words or *key*=*value*.  Keys never have a space, but values can have a space in some cases (like setting the time).  There is a `help` command which gives a one-line summary of the available commands.
