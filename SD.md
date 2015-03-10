@@ -18,6 +18,6 @@ Formatting the card is best done by the freebird itself.  To format an SD card:
  5. type 'info<return>' just to make sure it's alive
  6. type 'format<return>'
  7. It will prompt you to type 'yes<return>'
- 8. a few seconds later and the card is good to go.
+ 8. a few seconds later and the card is good to go, with the volume label "FREEBIRD"
 
-Once it's formatted, you can write files to it from a PC, though avoid filenames longer than the old DOS 8.3 rule.
+Once it's formatted, you can write files to it from a PC, though avoid filenames longer than the old DOS 8.3 rule.  
