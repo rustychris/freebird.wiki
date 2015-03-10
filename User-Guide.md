@@ -3,5 +3,5 @@
  * [[Cables and connections]]
  * [[Communication]]
  * [[Commands and setup]]
- * [[Getting the data]]
+ * [[Retrieving data]]
 
