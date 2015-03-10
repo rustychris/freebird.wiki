@@ -1,5 +1,0 @@
-There are two main ways to communicate with the freebird, [[usb communication]] and [[bluetooth communication]].  Both are effectively serial connections.  Internally, all output is sent to both streams regardless of whether they are connected.  Input is read from USB if it is active, otherwise from bluetooth.  "Active" is determined by the Serial.dtr() function, which is true when a program on the USB host has the serial port open (so if connected by USB, but no application on the host machine has the serial port open, then input is taken from bluetooth).
-
-There are two operating modes - command mode and sample mode.  In command mode, a "freebird>" prompt is printed, and simple one-line commands can be entered.
-
-In sample mode, depending on configuration (sample_monitor, log_to_serial), there may or may not be periodic output to the serial streams.  Input of either Esc or "!" will exit sample mode and return to command mode.  Any other input will just generate a help message and it will remain in sample mode.
