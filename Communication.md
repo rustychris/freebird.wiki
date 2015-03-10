@@ -1,7 +1,7 @@
 ## Communication
 
 There are several ways to interact with the freebird:
- 1. direct [[serial communication|SerialCommunication]] using a terminal application
+ 1. direct [[serial communication]] using a terminal application
  2. serial communication using the freebird [[graphical interface|GraphicalInterface]] or [[matlab script]].
  3. Write setup to SD card, turn it on, turn it off, pull data off [[SD]] card
 
