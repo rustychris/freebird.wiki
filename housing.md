@@ -6,7 +6,6 @@ A mounting plane was attached to one endcap, and supported by a disc on the othe
 PCB mounts on one side of this plane and the logger on the reverse side.
 
 The housing and connectors represent the largest cost for the logger, though still a much 
-smaller cost than the MicroSquid.  
-I am looking for ways to source a cheaper, prefab housing, for example
-a SCUBA waterproof canister like 
-[this](http://scubagearplus.com/proddetail.asp?prod=LIG%2E10%2E105%2E909)
+smaller cost than the MicroSquid.  I am looking for ways to source a cheaper, prefab housing, for example
+a SCUBA waterproof canister like [this](http://shop.lightmonkey.us/3-x-8-Canister-_p_248.html).  That
+would get the canister cost down to $295, with connectors adding another $200 or so.
