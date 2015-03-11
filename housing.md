@@ -9,4 +9,4 @@ The housing and connectors represent the largest cost for the logger, though sti
 smaller cost than the MicroSquid.  
 I am looking for ways to source a cheaper, prefab housing, for example
 a SCUBA waterproof canister like 
-[this](http://scubagearplus.com/proddetail.asp?prod=OMS%2EPLB-CAN-K&cat=649)
+[this](http://scubagearplus.com/proddetail.asp?prod=LIG%2E10%2E105%2E909)
