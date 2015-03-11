@@ -6,24 +6,10 @@ The goal of this project is to build a ...
 * analog voltage, (a 0-5V signal is the primary sensor input)
 ... data logger.  
 
-[[Application and Design Specifications]]
 
-[[Open questions]]
+[[User Guide]]
 
-[[Status/Updates]]
+[[Design and Development]]
 
-;Electrical
-: [[MCU]] microprocessor
-: [[ADC]] analog to digital conversion
-: [[RTC]] real time clock
-: [[power]] power requirements, battery pack, power management, etc.
-: [[pcb]] KiCad designs (schematic, pcb layout)
-: [[comms]] Communication over serial, usb, bluetooth
-: [[SD]] storage on SD card
-: [[parts and assembly]]
+[[Make your own]]
 
-;[[Software]]
- 
-
-;Mechanical
-: [[housing]] 
