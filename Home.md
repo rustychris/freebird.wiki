@@ -18,9 +18,9 @@ Additional features:
 * accurate real time clock: on-board clock has drift less than 0.1s/day, and samples are exactly synchronized to it.
 * SD card storage: configuration and data are stored on standard SD card, enough storage for weeks of usage, and easy transfer to a computer.
 
-[[User Guide]]
+**[[User Guide]]**
 
-[[Design and Development]]
+**[[Design and Development]]**
 
-[[Make your own]]
+**[[Make your own|parts and assembly]]**
 
