@@ -1,6 +1,6 @@
 Commands are all one line, and either single words or *key*=*value*.  Keys never have a space, but values can have a space in some cases (like [[setting the clock]]).  There is a `help` command which gives a one-line summary of the available commands.  There is no support for backspace, you just have to hit return and try again.
 
-On startup, if there is a file named "STARTUP.CMD" in the root directory of the SD card it will be read and interpreted as if the commands were typed directly in the serial terminal.  The simplest config file is one line:
+On startup, if there is a file named "STARTUP.CMD" in the root directory of the SD card it will be read and interpreted as if the commands were typed directly in the serial terminal (OSX users: be aware that OSX often hides filename extensions. A file may appear in the Finder as STARTUP.CMD, but in fact be named STARTUP.CMD.txt, which will not be found by the logger). The simplest config file is one line:
 
 ```
 sample
