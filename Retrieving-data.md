@@ -1,5 +1,15 @@
 When sampling starts, the logger opens a new binary data file on the SD card.  Data files are created in sequence, DATA0000.BIN, DATA0001.BIN, DATA0002.BIN, etc. The first available filename is used when entering sample mode.
 
+There are matlab and python scripts for parsing the binary data, in the 
+[[software/matlab|https://github.com/rustychris/freebird/tree/master/software/matlab]]
+and
+[[software/freebird|https://github.com/rustychris/freebird/tree/master/software/freebird]] 
+directories.
+
+A sample binary data file (truncated to just a few casts), is 
+[here](http://rustychris.github.io/freebird/sample_data.zip)
+
+##Binary format details
 For reasons of memory and CPU efficiency, all data is written to the SD card in 512-byte blocks.  Each block has a header:
 
  * 4 byte, unsigned, little-endian, integer "unixtime" giving seconds since the unix epoch (1970-01-01 00:00:00)
