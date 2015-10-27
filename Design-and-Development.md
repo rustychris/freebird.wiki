@@ -1,6 +1,6 @@
 [[Application and Design Specifications]]
 
-[[Open questions]]
+[[Questions along the way]]
 
 [[Status/Updates]]
 
@@ -14,7 +14,7 @@
 
 [[power]] power requirements, battery pack, power management, etc.
 
-[[pcb]] KiCad designs (schematic, pcb layout)
+[[Schematic and Circuit Board]] KiCad designs (schematic, pcb layout)
 
 [[Communication]] Communication over serial, usb, bluetooth
 
